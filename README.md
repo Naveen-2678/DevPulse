@@ -1,6 +1,6 @@
 <div align="center">
 
-# ? DevPulse
+# ⚡ DevPulse
 ### Developer Productivity & Repository Intelligence Analytics Platform
 
 *Transform raw GitHub telemetry into actionable engineering velocity, code review health, and developer productivity insights.*
@@ -13,64 +13,64 @@
 [![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
 [![GitHub API](https://img.shields.io/badge/GitHub_REST_API-181717?style=for-the-badge&logo=github&logoColor=white)](https://docs.github.com/en/rest)
 
-[Key Features](#-key-features) ? [System Architecture](#-system-architecture) ? [Algorithms & Metrics](#-algorithms--metrics) ? [Tech Stack](#-tech-stack) ? [Quick Start](#-quick-start) ? [API Reference](#-api-reference)
+[Key Features](#-key-features) • [System Architecture](#-system-architecture) • [Algorithms & Metrics](#-algorithms--metrics) • [Tech Stack](#-tech-stack) • [Quick Start](#-quick-start) • [API Reference](#-api-reference)
 
 </div>
 
 ---
 
-## ?? Project Overview
+## 📌 Project Overview
 
 **DevPulse** is a full-stack engineering analytics platform engineered to measure repository activity, pull request lifecycles, issue resolution speeds, and contributor impact. Built with a modern **React 18** client and a high-performance **Node.js/Express** backend powered by **Prisma ORM** and the **GitHub REST API**, DevPulse equips engineering leaders, maintainers, and teams with real-time visibility into developer velocity, code review bottlenecks, and repository health.
 
-> **?? Resume / Portfolio Highlight:** Implemented algorithmic 0?100 repository health grading, composite developer productivity indexes, 7x24 commit punchcard matrix heatmaps, automated executive report generation (Markdown/CSV/JSON), and rate-limit-resilient API caching with graceful fallback telemetry.
+> **💡 Resume / Portfolio Highlight:** Implemented algorithmic 0–100 repository health grading, composite developer productivity indexes, 7x24 commit punchcard matrix heatmaps, automated executive report generation (Markdown/CSV/JSON), and rate-limit-resilient API caching with graceful fallback telemetry.
 
 ---
 
-## ? Key Features
+## ✨ Key Features
 
-### ?? 1. Executive Analytics & Health Audit
-- **0?100 Repository Health Score:** Algorithmic evaluation grading repositories (`A+` to `D`) across 4 pillars: Commit Cadence, PR Review Speed, Issue MTTR, and Repository Hygiene.
-- **Actionable Optimization Recommendations:** Automated diagnostics highlighting review bottlenecks (e.g., *"Average PR review latency is 3.8 days ? recommend automated reviewer assignment"*).
+### 📊 1. Executive Analytics & Health Audit
+- **0–100 Repository Health Score:** Algorithmic evaluation grading repositories (`A+` to `D`) across 4 pillars: Commit Cadence, PR Review Speed, Issue MTTR, and Repository Hygiene.
+- **Actionable Optimization Recommendations:** Automated diagnostics highlighting review bottlenecks (e.g., *"Average PR review latency is 3.8 days — recommend automated reviewer assignment"*).
 - **Repository Hygiene Checklist:** Automated audits for `README.md`, `LICENSE`, `CONTRIBUTING.md`, and CI/CD pipelines.
 
-### ?? 2. Commit Analytics & 7x24 Punchcard Heatmap
+### 🔥 2. Commit Analytics & 7x24 Punchcard Heatmap
 - **7x24 Coding Rhythm Matrix:** Interactive 168-cell heatmap tracking team commit patterns across all hours of the week (detecting peak output vs. night-owl/weekend work).
 - **Code Churn Analysis:** Visualizes line additions vs. deletions and computes net codebase growth and churn balance ratios.
 - **Commit Timeline Feed:** Searchable commit log with author badges, branch indicators, and one-click SHA copying.
 
-### ?? 3. Pull Request Review Velocity
+### 🔀 3. Pull Request Review Velocity
 - **PR Lifecycle Breakdown:** Distribution of merged, open, and closed pull requests.
 - **Turnaround Latency Tracking:** Measures elapsed time between PR creation, first review, and merge completion.
-- **PR Size Correlation:** Analyzes the velocity impact of small (<100 LOC), medium (100?500 LOC), and large (>500 LOC) pull requests on team review speed.
+- **PR Size Correlation:** Analyzes the velocity impact of small (<100 LOC), medium (100–500 LOC), and large (>500 LOC) pull requests on team review speed.
 
-### ?? 4. Issue Resolution & MTTR Metrics
+### 🎯 4. Issue Resolution & MTTR Metrics
 - **Mean Time to Resolution (MTTR):** Calculates the average resolution cycle for bug tickets and feature requests.
-- **Aging Donut Distribution:** Categorizes backlog tickets into `<7d` (fast triage), `7?30d`, `30?90d`, and `>90d` (stale backlog).
+- **Aging Donut Distribution:** Categorizes backlog tickets into `<7d` (fast triage), `7–30d`, `30–90d`, and `>90d` (stale backlog).
 
-### ?? 5. Developer Productivity & Contributor Matrix
+### 🏆 5. Developer Productivity & Contributor Matrix
 - **Composite Productivity Score:** Weighted index evaluating commits, PR review participation, code churn impact, and merge rates.
 - **Contributor Leaderboard:** Ranks top engineers with impact badges (`Elite`, `High Impact`, `Core Contributor`).
 - **Competency Radar Maps:** 5-axis visual drilldown into individual developer strengths and work rhythms.
 
-### ?? 6. Automated Reporting & Multi-Format Export
+### 📑 6. Automated Reporting & Multi-Format Export
 - **Automated Summary Generator:** Generates **Weekly Engineering Digests**, **Executive Summaries**, and **Developer Spotlights**.
 - **Multi-Format Data Export:** One-click downloads to **Markdown** (for Slack/Notion), **CSV** data tables, and **JSON** payloads.
 
 ---
 
-## ??? System Architecture
+## 🏗️ System Architecture
 
 ```
 +-----------------------------------------------------------------------------------+
 |                               DevPulse Web Client                                 |
-|         React 18 ? Vite ? Tailwind CSS ? Lucide Icons ? Recharts ? Framer         |
+|         React 18 • Vite • Tailwind CSS • Lucide Icons • Recharts • Framer         |
 +-----------------------------------------+-----------------------------------------+
                                           | HTTP REST API (Axios Interceptors)
                                           v
 +-----------------------------------------------------------------------------------+
 |                               DevPulse REST API                                   |
-|                             Node.js ? Express.js                                  |
+|                             Node.js • Express.js                                  |
 |                                                                                   |
 |  +--------------------+  +-----------------------+  +--------------------------+  |
 |  |  Auth Controller   |  |   Repo Controller     |  |     Analytics Engine     |  |
@@ -95,30 +95,30 @@
 
 ---
 
-## ?? Algorithms & Metrics
+## 📐 Algorithms & Metrics
 
 ### 1. Repository Health Scoring Algorithm
-The overall health score $H \in [0, 100]$ is evaluated across 4 weighted dimensions:
+The overall health score H (0 to 100) is evaluated across 4 weighted dimensions:
 
 $$H = S_{\text{activity}} (25) + S_{\text{PR}} (25) + S_{\text{Issues}} (25) + S_{\text{Hygiene}} (25)$$
 
 | Component | Metric Evaluated | Scoring Criteria |
 | :--- | :--- | :--- |
-| **Commit Freshness (25%)** | 7-day & 30-day commit volume | $\ge 5$ commits/wk = $15\text{ pts}$, sustained cadence = $10\text{ pts}$ |
-| **PR Review Speed (25%)** | Average turnaround time & merge ratio | $< 24\text{h} = 15\text{ pts}$, merge ratio $\ge 70\% = 10\text{ pts}$ |
-| **Issue Resolution (25%)** | Mean Time to Resolution (MTTR) & closure rate | $\text{MTTR} \le 48\text{h} = 13\text{ pts}$, close ratio $\ge 60\% = 12\text{ pts}$ |
-| **Hygiene & Standards (25%)** | Repository standards presence | `README` (6), `LICENSE` (6), `CONTRIBUTING` (6), CI/CD (7) |
+| **Commit Freshness (25%)** | 7-day & 30-day commit volume | >= 5 commits/wk = 15 pts, sustained cadence = 10 pts |
+| **PR Review Speed (25%)** | Average turnaround time & merge ratio | < 24h = 15 pts, merge ratio >= 70% = 10 pts |
+| **Issue Resolution (25%)** | Mean Time to Resolution (MTTR) & closure rate | MTTR <= 48h = 13 pts, close ratio >= 60% = 12 pts |
+| **Hygiene & Standards (25%)** | Repository standards presence | README (6), LICENSE (6), CONTRIBUTING (6), CI/CD (7) |
 
 ### 2. Developer Productivity Composite Index
-Individual impact scores $P \in [0, 100]$ evaluate balanced engineering contribution:
+Individual impact scores P (0 to 100) evaluate balanced engineering contribution:
 
-$$P = \min\left(40, \, C \times 3.5\right) + \min\left(35, \, M \times 7\right) + \min\left(25, \, \frac{A + D}{150}\right)$$
+$$P = \min(40, \, C \times 3.5) + \min(35, \, M \times 7) + \min\left(25, \, \frac{A + D}{150}\right)$$
 
-*Where $C = \text{Commits}$, $M = \text{Merged PRs}$, $A = \text{Additions}$, and $D = \text{Deletions}$.*
+*Where C = Commits, M = Merged PRs, A = Additions, and D = Deletions.*
 
 ---
 
-## ?? Tech Stack
+## 💻 Tech Stack
 
 | Domain | Technology | Purpose |
 | :--- | :--- | :--- |
@@ -134,7 +134,7 @@ $$P = \min\left(40, \, C \times 3.5\right) + \min\left(35, \, M \times 7\right) 
 
 ---
 
-## ?? Quick Start
+## 🚀 Quick Start
 
 ### Prerequisites
 - [Node.js](https://nodejs.org/) (v18 or higher)
@@ -162,7 +162,7 @@ npm run dev
 
 ---
 
-## ?? API Reference
+## 🔌 API Reference
 
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
@@ -172,7 +172,7 @@ npm run dev
 | `GET` | `/api/repos/popular` | Curated list of popular open-source repositories |
 | `GET` | `/api/repos/search?q={query}` | Search GitHub repositories by keyword, URL, or owner/repo |
 | `GET` | `/api/analytics/:owner/:repo` | Full analytics payload (Overview, Commits, PRs, Issues, Devs, Health) |
-| `GET` | `/api/analytics/:owner/:repo/health` | Dedicated 0?100 health score & recommendations |
+| `GET` | `/api/analytics/:owner/:repo/health` | Dedicated 0–100 health score & recommendations |
 | `GET` | `/api/analytics/:owner/:repo/punchcard` | 7x24 commit punchcard matrix data (168 cells) |
 | `GET` | `/api/contributors/:owner/:repo` | Contributor leaderboard and productivity metrics |
 | `POST` | `/api/reports/generate` | Generates automated engineering summary reports |
@@ -180,7 +180,7 @@ npm run dev
 
 ---
 
-## ?? Docker Deployment
+## 🐳 Docker Deployment
 
 Run the complete full-stack environment (React + Express + PostgreSQL) with a single command:
 
@@ -191,5 +191,5 @@ Access the application at `http://localhost:5173`.
 
 ---
 
-## ?? License
+## 📄 License
 This project is open-source and available under the [MIT License](LICENSE).
