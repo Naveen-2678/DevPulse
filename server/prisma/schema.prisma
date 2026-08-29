@@ -1,0 +1,89 @@
+// Prisma schema for DevPulse
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          String         @id @default(uuid())
+  githubId    String?        @unique
+  username    String
+  displayName String?
+  avatarUrl   String?
+  email       String?
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  bookmarks   RepoBookmark[]
+  reports     SavedReport[]
+}
+
+model Repository {
+  id            String           @id @default(uuid())
+  githubRepoId  Int?             @unique
+  owner         String
+  name          String
+  fullName      String           @unique
+  description   String?
+  starsCount    Int              @default(0)
+  forksCount    Int              @default(0)
+  openIssues    Int              @default(0)
+  defaultBranch String           @default("main")
+  language      String?
+  healthScore   Float            @default(0)
+  lastSyncedAt  DateTime?
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+  snapshots     MetricSnapshot[]
+  bookmarks     RepoBookmark[]
+  reports       SavedReport[]
+}
+
+model MetricSnapshot {
+  id               String     @id @default(uuid())
+  repositoryId     String
+  repository       Repository @relation(fields: [repositoryId], references: [id], onDelete: Cascade)
+  snapshotDate     DateTime   @default(now())
+  commitCount      Int        @default(0)
+  additions        Int        @default(0)
+  deletions        Int        @default(0)
+  openPrCount      Int        @default(0)
+  mergedPrCount    Int        @default(0)
+  closedPrCount    Int        @default(0)
+  avgPrTimeToMerge Float      @default(0)
+  openIssueCount   Int        @default(0)
+  closedIssueCount Int        @default(0)
+  avgIssueMttr     Float      @default(0)
+  healthScore      Float      @default(0)
+  metricsJson      String?
+  createdAt        DateTime   @default(now())
+}
+
+model RepoBookmark {
+  id           String     @id @default(uuid())
+  userId       String
+  repositoryId String
+  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  repository   Repository @relation(fields: [repositoryId], references: [id], onDelete: Cascade)
+  createdAt    DateTime   @default(now())
+
+  @@unique([userId, repositoryId])
+}
+
+model SavedReport {
+  id           String      @id @default(uuid())
+  title        String
+  repositoryId String?
+  repository   Repository? @relation(fields: [repositoryId], references: [id], onDelete: SetNull)
+  userId       String?
+  user         User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  reportType   String
+  dateRange    String
+  summaryText  String
+  dataJson     String
+  createdAt    DateTime    @default(now())
+}
