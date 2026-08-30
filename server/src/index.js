@@ -24,22 +24,34 @@ app.use(express.json());
 app.use(morgan('dev'));
 app.use(extractAuthToken);
 
-// Health Check
-app.get('/api/health', (req, res) => {
+// Health Check (both /api/health and /health)
+const healthHandler = (req, res) => {
   res.json({
     status: 'online',
     service: 'DevPulse Analytics API',
     version: '1.0.0',
     timestamp: new Date().toISOString(),
   });
-});
+};
+app.get('/api/health', healthHandler);
+app.get('/health', healthHandler);
+app.get('/', healthHandler);
 
-// API Routes
+// API Routes mounted on both /api/* and root /* for bulletproof frontend compatibility
 app.use('/api/auth', authRoutes);
+app.use('/auth', authRoutes);
+
 app.use('/api/repos', repoRoutes);
+app.use('/repos', repoRoutes);
+
 app.use('/api/analytics', analyticsRoutes);
+app.use('/analytics', analyticsRoutes);
+
 app.use('/api/contributors', contributorRoutes);
+app.use('/contributors', contributorRoutes);
+
 app.use('/api/reports', reportRoutes);
+app.use('/reports', reportRoutes);
 
 // 404 Handler
 app.use('*', (req, res) => {

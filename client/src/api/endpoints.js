@@ -1,5 +1,7 @@
 import api from './client';
 
+const API_BASE = import.meta.env.VITE_API_URL || '';
+
 export const authApi = {
   verifyToken: (token) => api.post('/auth/verify-token', { token }),
   getRateLimits: () => api.get('/auth/rate-limits'),
@@ -28,6 +30,8 @@ export const contributorApi = {
 export const reportApi = {
   generateReport: (owner, repo, type) => api.post('/reports/generate', { owner, repo, type }),
   getReports: () => api.get('/reports'),
-  exportUrl: (owner, repo, format = 'json', dataType = 'report', reportType = 'weekly_digest') =>
-    `/api/reports/export?owner=${owner}&repo=${repo}&format=${format}&dataType=${dataType}&reportType=${reportType}`,
+  exportUrl: (owner, repo, format = 'json', dataType = 'report', reportType = 'weekly_digest') => {
+    const base = API_BASE ? API_BASE : '/api';
+    return `${base}/reports/export?owner=${owner}&repo=${repo}&format=${format}&dataType=${dataType}&reportType=${reportType}`;
+  },
 };

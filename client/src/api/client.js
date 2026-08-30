@@ -1,8 +1,19 @@
 import axios from 'axios';
 
+let rawBase = import.meta.env.VITE_API_URL || '/api';
+rawBase = rawBase.trim();
+
+// If rawBase is a full URL, ensure proper formatting
+if (rawBase.startsWith('http://') || rawBase.startsWith('https://')) {
+  rawBase = rawBase.replace(/\/+$/, ''); // strip trailing slash
+  if (!rawBase.endsWith('/api')) {
+    rawBase = `${rawBase}/api`;
+  }
+}
+
 const api = axios.create({
-  baseURL: '/api',
-  timeout: 15000,
+  baseURL: rawBase,
+  timeout: 25000,
 });
 
 // Interceptor to inject GitHub token if present in localStorage
