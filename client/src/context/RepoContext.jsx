@@ -1,24 +1,21 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+﻿import React, { createContext, useContext, useState, useEffect } from 'react';
 import { repoApi, analyticsApi } from '../api/endpoints';
 
 const RepoContext = createContext();
 
 export const RepoProvider = ({ children }) => {
-  const [selectedRepo, setSelectedRepo] = useState({
-    owner: 'facebook',
-    name: 'react',
-    fullName: 'facebook/react',
-  });
+  // Start with null to stay neutral and wait for user input on launch
+  const [selectedRepo, setSelectedRepo] = useState(null);
   const [popularRepos, setPopularRepos] = useState([]);
   const [bookmarks, setBookmarks] = useState(new Set());
   const [activeTab, setActiveTab] = useState('overview');
   const [analyticsData, setAnalyticsData] = useState(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
   const [isAddRepoModalOpen, setIsAddRepoModalOpen] = useState(false);
   const [selectedContributor, setSelectedContributor] = useState(null);
 
-  // Fetch popular repos on mount
+  // Fetch popular repos and bookmarks on mount
   useEffect(() => {
     const fetchInitialData = async () => {
       try {
@@ -39,8 +36,9 @@ export const RepoProvider = ({ children }) => {
     fetchInitialData();
   }, []);
 
-  // Fetch full analytics when selectedRepo changes
+  // Fetch full analytics only when a repository is explicitly selected
   const loadAnalytics = async (owner, repo, refresh = false) => {
+    if (!owner || !repo) return;
     setIsLoading(true);
     setError(null);
     try {
@@ -59,14 +57,22 @@ export const RepoProvider = ({ children }) => {
   };
 
   useEffect(() => {
-    if (selectedRepo.owner && selectedRepo.name) {
+    if (selectedRepo?.owner && selectedRepo?.name) {
       loadAnalytics(selectedRepo.owner, selectedRepo.name);
+    } else {
+      setAnalyticsData(null);
+      setIsLoading(false);
     }
-  }, [selectedRepo.owner, selectedRepo.name]);
+  }, [selectedRepo?.owner, selectedRepo?.name]);
 
   const selectRepository = (repo) => {
+    if (!repo) {
+      setSelectedRepo(null);
+      setAnalyticsData(null);
+      return;
+    }
+
     if (typeof repo === 'string') {
-      // Clean full URLs e.g. https://github.com/owner/repo or owner/repo
       let cleaned = repo.trim().replace(/^https?:\/\/(www\.)?github\.com\//i, '').replace(/\.git$/i, '').replace(/^\/+|\/+$/g, '');
       const parts = cleaned.split('/');
       if (parts.length >= 2) {
@@ -85,6 +91,13 @@ export const RepoProvider = ({ children }) => {
     }
   };
 
+  const clearSelection = () => {
+    setSelectedRepo(null);
+    setAnalyticsData(null);
+    setError(null);
+    setActiveTab('overview');
+  };
+
   const toggleBookmark = async (fullName) => {
     try {
       const res = await repoApi.toggleBookmark(fullName);
@@ -97,7 +110,7 @@ export const RepoProvider = ({ children }) => {
   };
 
   const refreshData = () => {
-    if (selectedRepo.owner && selectedRepo.name) {
+    if (selectedRepo?.owner && selectedRepo?.name) {
       loadAnalytics(selectedRepo.owner, selectedRepo.name, true);
     }
   };
@@ -107,6 +120,7 @@ export const RepoProvider = ({ children }) => {
       value={{
         selectedRepo,
         selectRepository,
+        clearSelection,
         popularRepos,
         bookmarks,
         toggleBookmark,

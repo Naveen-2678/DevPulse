@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+﻿import React, { useState, useRef, useEffect } from 'react';
 import {
   Activity,
   Search,
@@ -12,6 +12,7 @@ import {
   ChevronDown,
   Sparkles,
   ExternalLink,
+  Home,
 } from 'lucide-react';
 import { useRepo } from '../../context/RepoContext';
 import { useAuth } from '../../context/AuthContext';
@@ -23,6 +24,7 @@ export const Navbar = () => {
   const {
     selectedRepo,
     selectRepository,
+    clearSelection,
     popularRepos,
     bookmarks,
     toggleBookmark,
@@ -39,7 +41,7 @@ export const Navbar = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const dropdownRef = useRef(null);
 
-  const isBookmarked = bookmarks.has(selectedRepo.fullName);
+  const isBookmarked = selectedRepo ? bookmarks.has(selectedRepo.fullName) : false;
 
   // Close dropdown on outside click
   useEffect(() => {
@@ -61,9 +63,13 @@ export const Navbar = () => {
       <div className="flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
         
         {/* Left: Brand Logo & Repo Selector */}
-        <div className="flex items-center space-x-6">
-          <div className="flex items-center space-x-3 cursor-pointer select-none">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-brand-600 to-cyan-500 shadow-glow">
+        <div className="flex items-center space-x-4 sm:space-x-6">
+          <div
+            onClick={clearSelection}
+            className="flex items-center space-x-3 cursor-pointer select-none group"
+            title="Return to Home / Search"
+          >
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-brand-600 to-cyan-500 shadow-glow group-hover:scale-105 transition">
               <Activity className="h-6 w-6 text-white animate-pulse" />
             </div>
             <div>
@@ -83,7 +89,9 @@ export const Navbar = () => {
               className="flex items-center space-x-2.5 rounded-xl border border-slate-800 bg-slate-900/80 px-3.5 py-2 text-sm font-medium text-slate-200 hover:border-slate-700 hover:bg-slate-800/90 transition shadow-inner"
             >
               <Github className="h-4 w-4 text-brand-400" />
-              <span className="font-semibold text-white">{selectedRepo.fullName}</span>
+              <span className="font-semibold text-white">
+                {selectedRepo ? selectedRepo.fullName : 'Search or Pick Repo...'}
+              </span>
               <ChevronDown className="h-4 w-4 text-slate-400" />
             </button>
 
@@ -114,7 +122,7 @@ export const Navbar = () => {
                         setSearchQuery('');
                       }}
                       className={`w-full flex items-center justify-between rounded-lg px-3 py-2 text-left text-xs transition ${
-                        selectedRepo.fullName === repo.fullName
+                        selectedRepo?.fullName === repo.fullName
                           ? 'bg-brand-500/20 text-brand-300 font-semibold border border-brand-500/30'
                           : 'text-slate-300 hover:bg-slate-800/80 hover:text-white'
                       }`}
@@ -128,7 +136,7 @@ export const Navbar = () => {
                   ))}
                 </div>
 
-                <div className="mt-2 border-t border-slate-800/80 pt-2">
+                <div className="mt-2 border-t border-slate-800/80 pt-2 space-y-1">
                   <button
                     onClick={() => {
                       setIsDropdownOpen(false);
@@ -139,33 +147,49 @@ export const Navbar = () => {
                     <Plus className="h-3.5 w-3.5" />
                     <span>Analyze Custom Repository</span>
                   </button>
+
+                  {selectedRepo && (
+                    <button
+                      onClick={() => {
+                        clearSelection();
+                        setIsDropdownOpen(false);
+                      }}
+                      className="flex w-full items-center justify-center space-x-1.5 rounded-lg py-1.5 text-xs text-slate-400 hover:text-slate-200 transition"
+                    >
+                      <Home className="h-3 w-3" />
+                      <span>Back to Welcome Screen</span>
+                    </button>
+                  )}
                 </div>
               </div>
             )}
           </div>
 
-          {/* Bookmark Button */}
-          <button
-            onClick={() => toggleBookmark(selectedRepo.fullName)}
-            className={`p-2 rounded-xl border transition ${
-              isBookmarked
-                ? 'bg-amber-500/10 border-amber-500/30 text-amber-400'
-                : 'border-slate-800 bg-slate-900/60 text-slate-400 hover:text-slate-200'
-            }`}
-            title={isBookmarked ? 'Bookmarked repository' : 'Bookmark this repository'}
-          >
-            {isBookmarked ? <BookmarkCheck className="h-4 w-4" /> : <Bookmark className="h-4 w-4" />}
-          </button>
+          {/* Bookmark & Refresh Buttons (Active when a repo is loaded) */}
+          {selectedRepo && (
+            <>
+              <button
+                onClick={() => toggleBookmark(selectedRepo.fullName)}
+                className={`p-2 rounded-xl border transition ${
+                  isBookmarked
+                    ? 'bg-amber-500/10 border-amber-500/30 text-amber-400'
+                    : 'border-slate-800 bg-slate-900/60 text-slate-400 hover:text-slate-200'
+                }`}
+                title={isBookmarked ? 'Bookmarked repository' : 'Bookmark this repository'}
+              >
+                {isBookmarked ? <BookmarkCheck className="h-4 w-4" /> : <Bookmark className="h-4 w-4" />}
+              </button>
 
-          {/* Force Refresh Button */}
-          <button
-            onClick={refreshData}
-            disabled={isLoading}
-            className="p-2 rounded-xl border border-slate-800 bg-slate-900/60 text-slate-400 hover:text-slate-200 hover:border-slate-700 transition"
-            title="Refresh repository analytics"
-          >
-            <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin text-brand-400' : ''}`} />
-          </button>
+              <button
+                onClick={refreshData}
+                disabled={isLoading}
+                className="p-2 rounded-xl border border-slate-800 bg-slate-900/60 text-slate-400 hover:text-slate-200 hover:border-slate-700 transition"
+                title="Refresh repository analytics"
+              >
+                <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin text-brand-400' : ''}`} />
+              </button>
+            </>
+          )}
         </div>
 
         {/* Right: Health Badge, Rate Limits, Theme, Auth */}
